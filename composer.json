@@ -1,0 +1,48 @@
+{
+    "name": "terah/view",
+    "type": "library",
+    "description": "View renderer classes",
+    "keywords": [
+        "terah",
+        "view"
+    ],
+    "homepage": "https://github.com/terah/view",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Terry Cullen",
+            "email": "terry@terah.com.au",
+            "homepage": "http://terrycullen.com.au",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php" : "~5.5|~7.0",
+        "psr/log": "1.0.0",
+        "terah/fluent-assert": "1.*",
+        "terah/color-log": "1.*"
+    },
+    "require-dev": {
+        "phpunit/phpunit" : "4.*",
+        "scrutinizer/ocular": "~1.1",
+        "squizlabs/php_codesniffer": "~2.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "terah\\view\\": "src"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "terah\\view\\": "tests"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-master": "1.0-dev"
+        }
+    }
+}
