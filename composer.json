@@ -20,7 +20,7 @@
         "php" : "~5.5|~7.0",
         "psr/log": "1.0.0",
         "terah/fluent-assert": "1.*",
-        "terah/color-log": "1.*"
+        "terah/colour-log": "1.*"
     },
     "require-dev": {
         "phpunit/phpunit" : "4.*",
