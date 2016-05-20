@@ -6,9 +6,14 @@ use function Terah\Assert\Assert;
 use Terah\ColourLog\LoggerTrait;
 
 
-abstract class View
+class View
 {
     use LoggerTrait;
+
+    protected static $defaultConfig = [
+        'default_layout'                => 'index',
+        'default_ext'                   => 'php',
+    ];
 //
 //    /** @var array  */
 //    protected $formats             = ['html', 'json', 'xml', 'csv', 'xls', 'txt', 'png', 'js', 'css'];
@@ -34,13 +39,21 @@ abstract class View
 
     /** @var array */
     protected $settings            = [
-//        'default_layout'                => 'index',
-//        'default_ext'                   => 'php',
+        'default_layout'                => 'index',
+        'default_ext'                   => 'php',
 //        'debug'                         => true,
 //        'strict_variables'              => true,
 //        'http_version'                  => '1.1',
 //        'helpers'                       => [],
     ];
+
+    /**
+     * @param array $config
+     */
+    public static function setDefaultConfig(array $config)
+    {
+        static::$defaultConfig = array_merge(static::$defaultConfig, $config);
+    }
 
     /**
      * @param $format
@@ -306,6 +319,10 @@ abstract class View
     /**
      * @return string
      */
-    abstract public function toString();
+    public function toString()
+    {
+        Assert($this->settings['data'])->string('The data passed to ' . __METHOD__ . ' must be a string');
+        return $this->settings['data'];
+    }
 }
 
