@@ -20,7 +20,7 @@
         "php" : "~5.5|~7.0",
         "terah/fluent-assert": "1.*",
         "terah/colourlog": "1.*",
-        "terah/wkhtml-wrapper": "dev-master",
+        "terah/wkhtml-wrapper": "1.*",
         "mk-j/php_xlsxwriter": "^0.22.0",
         "league/csv": "^7.2"
     },
