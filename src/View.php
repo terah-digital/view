@@ -10,10 +10,10 @@ class View
 {
     use LoggerTrait;
 
-    protected static $defaultConfig = [
-        'default_layout'                => 'index',
-        'default_ext'                   => 'php',
-    ];
+//    protected static $defaultConfig = [
+//        'default_layout'                => 'index',
+//        'default_ext'                   => 'php',
+//    ];
 //
 //    /** @var array  */
 //    protected $formats             = ['html', 'json', 'xml', 'csv', 'xls', 'txt', 'png', 'js', 'css'];
@@ -41,19 +41,17 @@ class View
     protected $settings            = [
         'default_layout'                => 'index',
         'default_ext'                   => 'php',
-//        'debug'                         => true,
-//        'strict_variables'              => true,
-//        'http_version'                  => '1.1',
-//        'helpers'                       => [],
+        'template_path'                 => 'templates',
+        'layout_dir'                    => 'layouts',
     ];
 
-    /**
-     * @param array $config
-     */
-    public static function setDefaultConfig(array $config)
-    {
-        static::$defaultConfig = array_merge(static::$defaultConfig, $config);
-    }
+//    /**
+//     * @param array $config
+//     */
+//    public static function setDefaultConfig(array $config)
+//    {
+//        static::$defaultConfig = array_merge(static::$defaultConfig, $config);
+//    }
 
     /**
      * @param $format
@@ -108,15 +106,29 @@ class View
         }
     }
 
+    /**
+     * View constructor.
+     *
+     * @param array $settings
+     */
     public function __construct(array $settings)
     {
-        $this->settings    = array_merge($this->settings, $settings);
-//        foreach ( $this->settings['view_data'] as $name => $helper )
-//        {
-//            $this->view_data[$name] = $helper;
-//        }
+        $this->settings($settings);
     }
 
+    /**
+     * @param array $settings
+     * @return $this
+     */
+    public function settings(array $settings)
+    {
+        $this->settings    = array_merge($this->settings, $settings);
+        return $this;
+    }
+
+    /**
+     * 
+     */
     public function reset()
     {
 //        $this->skip_templating     = false;
@@ -313,7 +325,7 @@ class View
      */
     public function __toString()
     {
-        return $this->toString();
+        return $this->render();
     }
 
     /**

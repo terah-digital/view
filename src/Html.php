@@ -12,28 +12,28 @@ class Html extends View
      */
     public function toString()
     {
-        $data           = null;
-
-        $layout         = '';
-        $template       = null;
-        $default_ext    = '';
-        $default_layout = '';
-        $template_dir   = '';
+        $data               = [];
+        $layout             = '';
+        $template           = null;
+        $default_ext        = '';
+        $default_layout     = '';
+        $template_path      = '';
         extract($this->settings);
-
+        $layout             = $layout ? $layout : $default_layout;
+        
         $bufferLevel    = ob_get_level();
         try
         {
             if ( ! is_null($template) )
             {
-                Assert($template)->notEmpty("The file name cannot be empty.");
-                $fullPath               = "{$template_dir}{$template}.html.{$default_ext}";
+                Assert($template)->notEmpty("The template file name cannot be empty.");
+                $fullPath               = "{$template_path}{$template}.html.{$default_ext}";
                 Assert($fullPath)->file("The template file ({$fullPath}) does not exist");
                 $data['body_template']  = $this->renderTemplate($fullPath, $data);
             }
             $layout                 = ! is_null($layout) ? $layout : $default_layout;
-            Assert($layout)->notEmpty("The file name cannot be empty.");
-            $fullPath               = "{$template_dir}layouts/{$layout}.html.{$default_ext}";
+            Assert($layout)->notEmpty("The layout file name cannot be empty.");
+            $fullPath               = "{$template_path}layouts/{$layout}.html.{$default_ext}";
             Assert($fullPath)->file("The template file ({$fullPath}) does not exist");
             return $this->renderTemplate($fullPath, $data);
         }
