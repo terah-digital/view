@@ -11,9 +11,21 @@ abstract class ViewRenderer implements ViewRendererInterface
 {
     /**
      * @param ResponseInterface $response
-     * @param array             $data
-     * @param string            $template
+     * @param array             $viewParams
+     * @param null              $data
      * @return ResponseInterface
      */
-    abstract public function render(ResponseInterface $response, array $data = [], $template = '');
+    public function render(ResponseInterface $response, $viewParams=[], $data = null)
+    {
+        $response->getBody()->write($this->toString($data, $viewParams));
+
+        return $response;
+    }
+
+    /**
+     * @param null  $data
+     * @param array $viewParams
+     * @return string
+     */
+    abstract public function toString($data=null, $viewParams=[]);
 }

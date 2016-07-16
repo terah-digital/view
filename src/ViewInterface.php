@@ -8,10 +8,16 @@ interface ViewRendererInterface
 {
     /**
      * @param ResponseInterface $response
-     * @param array             $data
-     * @param string            $template
+     * @param array             $viewParams
+     * @param null              $data
      * @return ResponseInterface
      */
-    public function render(ResponseInterface $response, array $data = [], $template='');
+    public function render(ResponseInterface $response, $viewParams=[], $data = null);
 
+    /**
+     * @param null  $data
+     * @param array $viewParams
+     * @return string
+     */
+    public function toString($data=null, $viewParams=[]);
 }
