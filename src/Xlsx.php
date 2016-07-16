@@ -5,8 +5,17 @@ namespace Terah\View;
 use XLSXWriter;
 use Psr\Http\Message\ResponseInterface;
 
-class Xls extends View
+class Xlsx extends ViewRenderer
 {
+    /** @var XLSXWriter */
+    protected $xlsxWriter = null;
+
+
+    public function __construct(XLSXWriter $xlsxWriter)
+    {
+        $this->xlsxWriter = $xlsxWriter;
+    }
+
     /**
      * @param ResponseInterface $response
      * @param array             $data
@@ -15,27 +24,23 @@ class Xls extends View
      */
     public function render(ResponseInterface $response, array $data=[], $template = '')
     {
-        $data = $this->settings['data'];
-        if ( is_string($data) )
-        {
-            return $data;
-        }
-        $xlsWriter                  = new \XLSXWriter();
         if ( empty($data) )
         {
-            return $xlsWriter->writeToString();
+            return $response;
         }
         $headerRow                  = (array)$data[0];
         $header                     = [];
         foreach ( $headerRow as $field => $value )
         {
-            $header[ucwords(str_replace('_', ' ', $field))] = 'string';
+            $header[ucwords(str_replace('_', ' ', strtolower($field)))] = 'string';
         }
-        $xlsWriter->writeSheetHeader('Sheet1', $header);
+        $this->xlsxWriter->writeSheetHeader('Sheet1', $header);
         foreach ( $data as $idx => $row )
         {
-            $xlsWriter->writeSheetRow('Sheet1', (array)$row);
+            $this->xlsxWriter->writeSheetRow('Sheet1', (array)$row);
         }
-        return $xlsWriter->writeToString();
+        $response->getBody()->write($this->xlsxWriter->writeToString());
+
+        return $response;
     }
 }

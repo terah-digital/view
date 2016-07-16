@@ -2,31 +2,27 @@
 
 namespace Terah\View;
 
-class Xml extends View
+use Psr\Http\Message\ResponseInterface;
+
+class Xml extends ViewRenderer
 {
     /**
-     * @return string
+     * @param ResponseInterface $response
+     * @param array             $data
+     * @param string            $template
+     * @return ResponseInterface
      */
-    public function toString()
+    public function render(ResponseInterface $response, array $data=[], $template = '')
     {
-        $data           = null;
-        extract($this->settings);
-
-        if ( is_string($data) )
-        {
-            return $data;
-        }
         if ( empty($data) )
         {
-            return '';
+            return $response;
         }
         $xmlObj = new \SimpleXMLElement("<?xml version=\"1.0\"?><response></response>");
-        if ( is_object($data) )
-        {
-            $data = method_exists($data, 'toArray') ? $data->toArray() : (array)$data;
-        }
         $this->arrayToXml($data, $xmlObj);
-        return $xmlObj->asXML();
+        $response->getBody()->write($xmlObj->asXML());
+
+        return $response;
     }
 
     /**
