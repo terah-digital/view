@@ -18,6 +18,7 @@ class Pdf extends ViewRenderer
     {
         $this->wkhtml = $wkhtml;
     }
+
     /**
      * @param ResponseInterface $response
      * @param array             $data

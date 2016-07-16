@@ -3,13 +3,17 @@
 namespace Terah\View;
 
 use XLSXWriter;
+use Psr\Http\Message\ResponseInterface;
 
 class Xls extends View
 {
     /**
-     * @return string
+     * @param ResponseInterface $response
+     * @param array             $data
+     * @param string            $template
+     * @return ResponseInterface
      */
-    public function toString()
+    public function render(ResponseInterface $response, array $data=[], $template = '')
     {
         $data = $this->settings['data'];
         if ( is_string($data) )

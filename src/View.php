@@ -7,7 +7,7 @@ use Psr\Http\Message\ResponseInterface;
 /**
  * Class ViewRenderer
  */
-abstract class ViewRenderer implements \Terah\View\ViewRendererInterface
+abstract class ViewRenderer implements ViewRendererInterface
 {
     /**
      * @param ResponseInterface $response
