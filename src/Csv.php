@@ -3,33 +3,61 @@
 namespace Terah\View;
 
 use League\Csv\Writer;
+use Psr\Http\Message\ResponseInterface;
+use Slim\Http\Stream;
 
-class Csv extends View
+/**
+ * Class Csv
+ *
+ * @package Terah\Csv
+ */
+class Csv extends ViewRenderer
 {
+    /** @var Writer */
+    protected $csvWriter = null;
+
+    /** @var bool  */
+    protected $hasHeader = true;
+
     /**
-     * @return string
+     * Csv constructor.
+     *
+     * @param Writer $csvWriter
+     * @param bool   $hasHeader
      */
-    public function toString()
+    public function __construct(Writer $csvWriter, $hasHeader=true)
     {
-        $data           = null;
-        extract($this->settings);
+        $this->csvWriter = $csvWriter;
+        $this->hasHeader = $hasHeader;
+    }
+
+    /**
+     * @param ResponseInterface $response
+     * @param array             $data
+     * @param string            $template
+     * @return ResponseInterface
+     */
+    public function render(ResponseInterface $response, array $data=[], $template = '')
+    {
         if ( is_string($data) )
         {
-            return $data;
+            $response->getBody()->write($data);
+            return $response;
         }
         if ( empty($data) )
         {
-            return '';
+            $response->getBody()->write($data);
+            return $response;
         }
-        $header     = array_map(function($lowerCaseAndUnderscoredWord){
-            return ucwords(str_replace('_', ' ', $lowerCaseAndUnderscoredWord));
-        }, array_keys($this->settings['data']));
+        $header         = array_map(function($underScoredWord){
+            return ucwords(str_replace('_', ' ', strtolower($underScoredWord)));
+        }, array_keys($data));
+        $this->csvWriter->setNewline("\r\n");
+        $this->csvWriter->insertOne($header);
+        $this->csvWriter->insertAll($data);
+        $file = $this->csvWriter->getIterator()->getFilename();
+        $body = new Stream(fopen($file, 'rb'));
 
-        $tempPath       = tempnam(sys_get_temp_dir(), "csv_writer_");
-        $csvWriter      = Writer::createFromPath(new \SplFileObject($tempPath, 'a+'), 'w');
-        $csvWriter->setNewline("\r\n");
-        $csvWriter->insertOne($header);
-        $csvWriter->insertAll($data);
-        return file_get_contents($tempPath);
+        return $response->withBody($body);
     }
 }

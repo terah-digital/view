@@ -2,30 +2,42 @@
 
 namespace Terah\View;
 
-use function Terah\Assert\Assert;
+use Psr\Http\Message\ResponseInterface;
 use Terah\Wkhtml\Wkhtml;
 
-class Pdf extends Html
+class Pdf extends ViewRenderer
 {
-    public function toString()
+    /** @var Wkhtml */
+    protected $wkhtml = null;
+    /**
+     * Pdf constructor.
+     *
+     * @param Wkhtml $wkhtml
+     */
+    public function __construct(Wkhtml $wkhtml)
     {
-        $data           = null;
-        $orientation    = '';
-        $wkhtmlArgs     = '';
-        $pdf_settings   = '';
-        extract($this->settings);
+        $this->wkhtml = $wkhtml;
+    }
+    /**
+     * @param ResponseInterface $response
+     * @param array             $data
+     * @param string            $template
+     * @return ResponseInterface
+     */
+    public function render(ResponseInterface $response, array $data=[], $template = '')
+    {
+        //todo: This is not quite right..
+        $data       = ! empty($data) ? implode("\n", $data) : $response->getBody() . '';
 
-        Assert($data)->string('The data passed to ' . __METHOD__ . ' must be a string');
-        if ( is_string($data) && preg_match('/^%PDF/', $data) )
+        if ( empty($data) || preg_match('/^%PDF/', $data) )
         {
-            return $data;
-        }
+            $response->getBody()->write($data);
 
-        return (new Wkhtml($pdf_settings))
-            ->setLogger($this->logger)
-            ->orientation($orientation)
-            ->wkhtmlArgs($wkhtmlArgs)
-            ->fromString($data)
-            ->toString();
+            return $response;
+        }
+        $data       = $this->wkhtml->fromString($data)->toString();
+        $response->getBody()->write($data);
+
+        return $response;
     }
 }

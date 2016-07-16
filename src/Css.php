@@ -1,9 +1,13 @@
 <?php
 
 namespace Terah\View;
-use function Terah\Assert\Assert;
 
-class Css extends View
+/**
+ * Class Css
+ *
+ * @package Terah\View
+ */
+class Css extends \ViewRenderer
 {
 
 }
