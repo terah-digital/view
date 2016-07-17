@@ -3,13 +3,11 @@
 namespace Terah\View;
 
 use XLSXWriter;
-use Psr\Http\Message\ResponseInterface;
 
 class Xlsx extends ViewRenderer
 {
     /** @var XLSXWriter */
     protected $xlsxWriter = null;
-
 
     public function __construct(XLSXWriter $xlsxWriter)
     {
@@ -17,30 +15,32 @@ class Xlsx extends ViewRenderer
     }
 
     /**
-     * @param ResponseInterface $response
-     * @param array             $data
-     * @param string            $template
-     * @return ResponseInterface
+     * @param null  $data
+     * @param array $viewParams
+     * @return string
      */
-    public function render(ResponseInterface $response, array $data=[], $template = '')
+    public function toString($data=null, $viewParams=[])
     {
         if ( empty($data) )
         {
-            return $response;
+            return $this->xlsxWriter->writeToString();
         }
-        $headerRow                  = (array)$data[0];
-        $header                     = [];
-        foreach ( $headerRow as $field => $value )
+        $hasHeader = array_key_exists('hasHeader', $viewParams) && $viewParams['hasHeader'] === false ? false : true;
+        if ( $hasHeader )
         {
-            $header[ucwords(str_replace('_', ' ', strtolower($field)))] = 'string';
+            $headerRow      = (array)$data[0];
+            $header         = [];
+            foreach ( $headerRow as $field => $value )
+            {
+                $header[ucwords(str_replace('_', ' ', strtolower($field)))] = 'string';
+            }
+            $this->xlsxWriter->writeSheetHeader('Sheet1', $header);
         }
-        $this->xlsxWriter->writeSheetHeader('Sheet1', $header);
         foreach ( $data as $idx => $row )
         {
             $this->xlsxWriter->writeSheetRow('Sheet1', (array)$row);
         }
-        $response->getBody()->write($this->xlsxWriter->writeToString());
 
-        return $response;
+        return $this->xlsxWriter->writeToString();
     }
 }

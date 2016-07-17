@@ -2,7 +2,6 @@
 
 namespace Terah\View;
 
-use Psr\Http\Message\ResponseInterface;
 use Slim\Views\PhpRenderer;
 
 /**
@@ -25,14 +24,23 @@ class Html extends ViewRenderer
         $this->renderer = $renderer;
     }
 
+
     /**
-     * @param ResponseInterface $response
-     * @param array             $data
-     * @param string            $template
-     * @return ResponseInterface
+     * @param null  $data
+     * @param array $viewParams
+     * @return string
      */
-    public function render(ResponseInterface $response, array $data = [], $template = '')
-    {
-        return $this->renderer->render($response, $template, $data);
-    }
+     public function toString($data=null, $viewParams=[])
+     {
+         $template = '';
+         if ( array_key_exists('tmpl', $viewParams) )
+         {
+             $template = $viewParams['tmpl'];
+         }
+         elseif ( key($viewParams) === 0 )
+         {
+             $template = $viewParams[0];
+         }
+         return $this->renderer->fetch($template, $data);
+     }
 }

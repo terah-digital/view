@@ -2,16 +2,16 @@
 
 namespace Terah\View;
 
-use function Terah\Assert\Assert;
-
-class Zip extends View
+class Zip extends ViewRenderer
 {
     /**
+     * @param null  $data
+     * @param array $viewParams
      * @return string
      */
-    public function toString()
+    public function toString($data=null, $viewParams=[])
     {
-        Assert($this->settings['data'])->string('The data passed to ' . __METHOD__ . ' must be a string');
-        return $this->settings['data'];
+        // todo: To be completed
+        return '';
     }
 }

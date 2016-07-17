@@ -2,7 +2,6 @@
 
 namespace Terah\View;
 
-use Psr\Http\Message\ResponseInterface;
 use Terah\Wkhtml\Wkhtml;
 
 class Pdf extends ViewRenderer
@@ -20,25 +19,42 @@ class Pdf extends ViewRenderer
     }
 
     /**
-     * @param ResponseInterface $response
-     * @param array             $data
-     * @param string            $template
-     * @return ResponseInterface
+     * @param null  $data
+     * @param array $viewParams
+     * @return string
      */
-    public function render(ResponseInterface $response, array $data=[], $template = '')
+    public function toString($data=null, $viewParams=[])
     {
-        //todo: This is not quite right..
-        $data       = ! empty($data) ? implode("\n", $data) : $response->getBody() . '';
-
         if ( empty($data) || preg_match('/^%PDF/', $data) )
         {
-            $response->getBody()->write($data);
-
-            return $response;
+            return $data;
         }
-        $data       = $this->wkhtml->fromString($data)->toString();
-        $response->getBody()->write($data);
+        if ( array_key_exists('orientation', $viewParams) )
+        {
+            // With landscape orientation;
+            $this->wkhtml->orientation($viewParams['orientation']);
+        }
+        if ( array_key_exists('tempPath', $viewParams) )
+        {
+            // Set the path to where wkhtml saves the file
+            $this->wkhtml->tempPath($viewParams['tempPath']);
+        }
+        if ( array_key_exists('tempFile', $viewParams) )
+        {
+            // Set the filename to where wkhtml saves the file
+            $this->wkhtml->tempFile($viewParams['tempFile']);
+        }
+        if ( array_key_exists('xvfbBinary', $viewParams) )
+        {
+            // Set the path to xvfb-run
+            $this->wkhtml->xvfbBinary($viewParams['xvfbBinary']);
+        }
+        if ( array_key_exists('xvfbArgs', $viewParams) )
+        {
+            // Set the args for xvfb-run
+            $this->wkhtml->xvfbArgs($viewParams['xvfbArgs']);
+        }
 
-        return $response;
+        return $this->wkhtml->fromString($data)->toString();
     }
 }

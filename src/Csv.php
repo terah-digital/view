@@ -32,32 +32,31 @@ class Csv extends ViewRenderer
     }
 
     /**
-     * @param ResponseInterface $response
-     * @param array             $data
-     * @param string            $template
-     * @return ResponseInterface
+     * @param null  $data
+     * @param array $viewParams
+     * @return string
      */
-    public function render(ResponseInterface $response, array $data=[], $template = '')
+    public function toString($data=null, $viewParams=[])
     {
         if ( is_string($data) )
         {
-            $response->getBody()->write($data);
-            return $response;
+            return $data;
         }
         if ( empty($data) )
         {
-            $response->getBody()->write($data);
-            return $response;
+            return '';
         }
-        $header         = array_map(function($underScoredWord){
-            return ucwords(str_replace('_', ' ', strtolower($underScoredWord)));
-        }, array_keys($data));
-        $this->csvWriter->setNewline("\r\n");
-        $this->csvWriter->insertOne($header);
+        $hasHeader = array_key_exists('hasHeader', $viewParams) && $viewParams['hasHeader'] === false ? false : true;
+        if ( $hasHeader )
+        {
+            $header     = array_map(function($underScoredWord){
+                return ucwords(str_replace('_', ' ', strtolower($underScoredWord)));
+            }, array_keys($data));
+            $this->csvWriter->setNewline("\r\n");
+            $this->csvWriter->insertOne($header);
+        }
         $this->csvWriter->insertAll($data);
-        $file = $this->csvWriter->getIterator()->getFilename();
-        $body = new Stream(fopen($file, 'rb'));
-
-        return $response->withBody($body);
+        $file       = $this->csvWriter->getIterator()->getFilename();
+        return file_get_contents($file);
     }
 }

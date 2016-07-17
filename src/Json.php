@@ -2,8 +2,6 @@
 
 namespace Terah\View;
 
-use Psr\Http\Message\ResponseInterface;
-
 /**
  * Class Json
  *
@@ -12,22 +10,18 @@ use Psr\Http\Message\ResponseInterface;
 class Json extends ViewRenderer
 {
     /**
-     * @param ResponseInterface $response
-     * @param array             $data
-     * @param string            $template
-     * @return ResponseInterface
+     * @param null  $data
+     * @param array $viewParams
+     * @return string
      */
-    public function render(ResponseInterface $response, array $data=[], $template = '')
+    public function toString($data=null, $viewParams=[])
     {
         if ( empty($data) )
         {
-            $response->getBody()->write($data);
-            return $response;
+            return '';
         }
-        // Encode <, >, ', &, and " for RFC4627-compliant JSON, which may also be embedded into HTML.
-        $data = json_encode($data, JSON_PRETTY_PRINT);
-        $response->getBody()->write($data);
 
-        return $response;
+        // Encode <, >, ', &, and " for RFC4627-compliant JSON, which may also be embedded into HTML.
+        return json_encode($data, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT);
     }
 }
