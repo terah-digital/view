@@ -7,7 +7,7 @@ namespace Terah\View;
  *
  * @package Terah\View
  */
-class Css extends \ViewRenderer
+class Css extends ViewRenderer
 {
 
 }
