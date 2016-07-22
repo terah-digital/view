@@ -29,6 +29,7 @@ class Html extends ViewRenderer
      * @param null  $data
      * @param array $viewParams
      * @return string
+     * @throws \Exception
      */
      public function toString($data=null, $viewParams=[])
      {
