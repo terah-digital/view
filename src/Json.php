@@ -16,9 +16,9 @@ class Json extends ViewRenderer
      */
     public function toString($data=null, $viewParams=[])
     {
-        if ( empty($data) )
+        if ( is_null($data) || $data === '' )
         {
-            return '';
+            return 'null';
         }
 
         // Encode <, >, ', &, and " for RFC4627-compliant JSON, which may also be embedded into HTML.

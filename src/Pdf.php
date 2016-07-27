@@ -8,14 +8,20 @@ class Pdf extends ViewRenderer
 {
     /** @var Wkhtml */
     protected $wkhtml = null;
+
+    /** @var ViewRendererInterface */
+    protected $preRenderer = null;
+
     /**
      * Pdf constructor.
      *
-     * @param Wkhtml $wkhtml
+     * @param Wkhtml                     $wkhtml
+     * @param ViewRendererInterface|null $preRenderer
      */
-    public function __construct(Wkhtml $wkhtml)
+    public function __construct(Wkhtml $wkhtml, ViewRendererInterface $preRenderer=null)
     {
-        $this->wkhtml = $wkhtml;
+        $this->wkhtml       = $wkhtml;
+        $this->preRenderer  = $preRenderer;
     }
 
     /**
@@ -29,30 +35,42 @@ class Pdf extends ViewRenderer
         {
             return $data;
         }
-        if ( array_key_exists('orientation', $viewParams) )
+        if ( ! empty($viewParams['orientation']) )
         {
             // With landscape orientation;
             $this->wkhtml->orientation($viewParams['orientation']);
         }
-        if ( array_key_exists('tempPath', $viewParams) )
+        if ( ! empty($viewParams['tempPath']) )
         {
             // Set the path to where wkhtml saves the file
             $this->wkhtml->tempPath($viewParams['tempPath']);
         }
-        if ( array_key_exists('tempFile', $viewParams) )
+        if ( ! empty($viewParams['tempFile']) )
         {
             // Set the filename to where wkhtml saves the file
             $this->wkhtml->tempFile($viewParams['tempFile']);
         }
-        if ( array_key_exists('xvfbBinary', $viewParams) )
+        if ( ! empty($viewParams['xvfbBinary']) )
         {
             // Set the path to xvfb-run
             $this->wkhtml->xvfbBinary($viewParams['xvfbBinary']);
         }
-        if ( array_key_exists('xvfbArgs', $viewParams) )
+        if ( ! empty($viewParams['xvfbArgs']) )
         {
             // Set the args for xvfb-run
             $this->wkhtml->xvfbArgs($viewParams['xvfbArgs']);
+        }
+        if ( ! empty($viewParams['wkhtmlArgs']) )
+        {
+            // Set the args for wkhtmltopdf
+            $this->wkhtml->wkhtmlArgs($viewParams['wkhtmlArgs']);
+        }
+        if ( $this->preRenderer )
+        {
+            if ( ! isset($viewParams['preRenderer']) || $viewParams['preRenderer'] !== false )
+            {
+                $data = $this->preRenderer->toString($data, $viewParams);
+            }
         }
 
         return $this->wkhtml->fromString($data)->toString();

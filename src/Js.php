@@ -2,7 +2,7 @@
 
 namespace Terah\View;
 
-class Js extends View
+class Js extends ViewRenderer
 {
 
 }
