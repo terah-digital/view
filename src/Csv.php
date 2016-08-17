@@ -3,8 +3,6 @@
 namespace Terah\View;
 
 use League\Csv\Writer;
-use Psr\Http\Message\ResponseInterface;
-use Slim\Http\Stream;
 
 /**
  * Class Csv
@@ -51,12 +49,14 @@ class Csv extends ViewRenderer
         {
             $header     = array_map(function($underScoredWord){
                 return ucwords(str_replace('_', ' ', strtolower($underScoredWord)));
-            }, array_keys($data));
+            }, array_keys((array)$data[0]));
             $this->csvWriter->setNewline("\r\n");
             $this->csvWriter->insertOne($header);
         }
-        $this->csvWriter->insertAll($data);
-        $file       = $this->csvWriter->getIterator()->getFilename();
-        return file_get_contents($file);
+        foreach ( $data as $row )
+        {
+            $this->csvWriter->insertOne((array)$row);
+        }
+        return $this->csvWriter->__toString();
     }
 }

@@ -31,7 +31,7 @@ class Pdf extends ViewRenderer
      */
     public function toString($data=null, $viewParams=[])
     {
-        if ( empty($data) || preg_match('/^%PDF/', $data) )
+        if ( empty($data) || ( is_string($data) && preg_match('/^%PDF/', $data) ) )
         {
             return $data;
         }
