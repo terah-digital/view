@@ -217,6 +217,6 @@ class Html extends ViewRenderer
     {
         $path           = empty($path)  ? '' : str_replace('//', '/', "{$path}/");
         $ext            = empty($ext)   ? $this->defaultExtension : $ext;
-        return "{$this->templatePath}{$path}{$file}{$ext}";
+        return "{$this->templatePath}{$path}{$file}.{$ext}";
     }
 }
