@@ -34,6 +34,9 @@ class Html extends ViewRenderer
      */
     protected $defaultExtension;
 
+    /** @var string */
+    protected $currentExtension;
+
     /**
      * @var array
      */
@@ -55,6 +58,7 @@ class Html extends ViewRenderer
         $this->defaultLayout        = $defaultLayout;
         $this->defaultLayoutPath    = $defaultLayoutPath;
         $this->defaultExtension     = $defaultExtension;
+        $this->currentExtension     = $defaultExtension;
     }
 
     /**
@@ -76,21 +80,21 @@ class Html extends ViewRenderer
      */
     public function renderWithLayout(array $attributes=[], array $viewParams=[])
     {
-        $this->variables['body_template'] = $this->renderTemplate($attributes, $viewParams);
-        $bufferLevel    = ob_get_level();
+        $this->variables['body_template']   = $this->renderTemplate($attributes, $viewParams);
+        $bufferLevel                        = ob_get_level();
         try
         {
-            $layout     = $this->defaultLayout;
-            $ext        = $this->defaultExtension;
+            $layout                             = $this->defaultLayout;
+            $this->currentExtension             = $this->defaultExtension;
             if ( ! empty($viewParams['layout']) )
             {
                 $layout = $viewParams['layout'];
             }
             if ( ! empty($viewParams['ext']) )
             {
-                $ext = $viewParams['ext'];
+                $this->currentExtension = $viewParams['ext'];
             }
-            $fullPath   = $this->getTemplateFilePath($layout, 'layouts', $ext);
+            $fullPath   = $this->getTemplateFilePath($layout, 'layouts');
             if ( empty($fullPath) )
             {
                 throw new \InvalidArgumentException("Empty template file path specified");
@@ -123,7 +127,6 @@ class Html extends ViewRenderer
         try
         {
             $template   = '';
-            $ext        = '';
             if ( array_key_exists('tmpl', $viewParams) )
             {
                 $template = $viewParams['tmpl'];
@@ -138,7 +141,7 @@ class Html extends ViewRenderer
             }
             if ( array_key_exists('ext', $viewParams) )
             {
-                $ext = $viewParams['ext'];
+                $this->currentExtension = $viewParams['ext'];
             }
             if ( empty($template) )
             {
@@ -146,7 +149,7 @@ class Html extends ViewRenderer
             }
             $this->variables    = is_array($attributes) ? $attributes : (array)$attributes;
             $this->variables    = array_merge($this->attributes, $this->variables);
-            $fullPath       = $this->getTemplateFilePath($template, '', $ext);
+            $fullPath       = $this->getTemplateFilePath($template, '');
             if ( empty($fullPath) )
             {
                 throw new \InvalidArgumentException("Empty template file path specified");
@@ -216,7 +219,7 @@ class Html extends ViewRenderer
     protected function getTemplateFilePath($file, $path='', $ext='')
     {
         $path           = empty($path)  ? '' : str_replace('//', '/', "{$path}/");
-        $ext            = empty($ext)   ? $this->defaultExtension : $ext;
+        $ext            = empty($ext)   ? $this->currentExtension : $ext;
         return "{$this->templatePath}{$path}{$file}.{$ext}";
     }
 }
