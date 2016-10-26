@@ -18,7 +18,7 @@ class Json extends ViewRenderer
     {
         if ( is_null($data) || $data === '' )
         {
-            return 'null';
+            return '{}';
         }
 
         // Encode <, >, ', &, and " for RFC4627-compliant JSON, which may also be embedded into HTML.
