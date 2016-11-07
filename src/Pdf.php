@@ -67,7 +67,7 @@ class Pdf extends ViewRenderer
         }
         if ( $this->preRenderer )
         {
-            if ( ! isset($viewParams['preRenderer']) || $viewParams['preRenderer'] !== false )
+            if ( ( ! isset($viewParams['preRenderer']) || $viewParams['preRenderer'] !== false ) && is_array($data) )
             {
                 $data = $this->preRenderer->toString($data, $viewParams);
             }

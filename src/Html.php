@@ -73,6 +73,7 @@ class Html extends ViewRenderer
     public function toString($data=null, $viewParams=[])
     {
         $data = is_null($data) ? [] : $data;
+
         return $this->renderWithLayout($data, $viewParams);
     }
 
@@ -97,7 +98,7 @@ class Html extends ViewRenderer
             $this->layoutExtension      = $this->defaultExtension;
             if ( ! empty($viewParams['layout']) )
             {
-                $layout = $viewParams['layout'];
+                $layout                     = $viewParams['layout'];
             }
             if ( ! empty($viewParams['ext']) )
             {
@@ -116,7 +117,11 @@ class Html extends ViewRenderer
             {
                 throw new \InvalidArgumentException("Invalid template file path specified: " . $fullPath);
             }
-            return $this->renderTemplateFile($fullPath);
+            $output                     = $this->renderTemplateFile($fullPath);
+            $this->currentExtension     = $this->defaultExtension;
+            $this->layoutExtension      = $this->defaultExtension;
+
+            return $output;
         }
         catch( \Exception $e )
         {
@@ -171,6 +176,7 @@ class Html extends ViewRenderer
             {
                 throw new \InvalidArgumentException("Invalid template file path specified: " . $fullPath);
             }
+
             return $this->renderTemplateFile($fullPath);
         }
         catch( \Exception $e )
@@ -197,6 +203,7 @@ class Html extends ViewRenderer
         ob_start();
         /** @noinspection PhpIncludeInspection */
         require $fullPath;
+
         return ob_get_clean();
     }
 
@@ -210,6 +217,7 @@ class Html extends ViewRenderer
     public function inc($relPath, array $attributes=[], $ext='')
     {
         $fullPath  = $this->getTemplateFilePath($relPath, '', $ext);
+
         return $this->renderTemplateFile($fullPath, $attributes);
     }
 
@@ -233,6 +241,7 @@ class Html extends ViewRenderer
     {
         $path           = empty($path)  ? '' : str_replace('//', '/', "{$path}/");
         $ext            = empty($ext)   ? $this->currentExtension : $ext;
+
         return "{$this->templatePath}{$path}{$file}.{$ext}";
     }
 }

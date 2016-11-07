@@ -25,6 +25,10 @@ class Xlsx extends ViewRenderer
         {
             return $this->xlsxWriter->writeToString();
         }
+        if ( is_string($data) )
+        {
+            return $data;
+        }
         $hasHeader = array_key_exists('hasHeader', $viewParams) && $viewParams['hasHeader'] === false ? false : true;
         if ( $hasHeader )
         {
