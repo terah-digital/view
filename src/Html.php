@@ -218,6 +218,15 @@ class Html extends ViewRenderer
     {
         $fullPath  = $this->getTemplateFilePath($relPath, '', $ext);
 
+        if ( empty($fullPath) )
+        {
+            throw new \InvalidArgumentException("Empty template file path specified");
+        }
+        if ( ! file_exists($fullPath) )
+        {
+            throw new \InvalidArgumentException("Invalid template file path specified: " . $fullPath);
+        }
+
         return $this->renderTemplateFile($fullPath, $attributes);
     }
 
