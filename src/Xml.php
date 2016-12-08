@@ -11,7 +11,7 @@ class Xml extends ViewRenderer
      */
     public function toString($data=null, $viewParams=[])
     {
-        $container = array_key_exists('container', $viewParams) ? $viewParams['container'] : 'response;';
+        $container = array_key_exists('container', $viewParams) ? $viewParams['container'] : 'response';
         $xmlObj = new \SimpleXMLElement("<?xml version=\"1.0\"?><{$container}></{$container}>");
 
         if ( empty($data) )
@@ -31,6 +31,7 @@ class Xml extends ViewRenderer
     {
         foreach ( $data as $key => $value )
         {
+            $value = is_object($value) ? (array)$value : $value;
             if ( ! is_array($value) )
             {
                 $xmlObj->addChild("$key", htmlspecialchars("$value"));
