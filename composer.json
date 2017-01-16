@@ -22,8 +22,7 @@
         "terah/colourlog": "1.*",
         "terah/wkhtml-wrapper": "1.*",
         "mk-j/php_xlsxwriter": "^0.22.0",
-        "league/csv": "^7.2",
-        "slim/php-view": "^2.1"
+        "league/csv": "^7.2"
     },
     "require-dev": {
         "phpunit/phpunit" : "4.*",
