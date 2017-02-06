@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 
 namespace Terah\View;
 
@@ -9,7 +9,7 @@ class Zip extends ViewRenderer
      * @param array $viewParams
      * @return string
      */
-    public function toString($data=null, $viewParams=[])
+    public function toString($data=null, $viewParams=[]) : string
     {
         // todo: To be completed
         return '';

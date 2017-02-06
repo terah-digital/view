@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 
 namespace Terah\View;
 
@@ -23,7 +23,7 @@ class Csv extends ViewRenderer
      * @param Writer $csvWriter
      * @param bool   $hasHeader
      */
-    public function __construct(Writer $csvWriter, $hasHeader=true)
+    public function __construct(Writer $csvWriter, bool $hasHeader=true)
     {
         $this->csvWriter = $csvWriter;
         $this->hasHeader = $hasHeader;
@@ -34,7 +34,7 @@ class Csv extends ViewRenderer
      * @param array $viewParams
      * @return string
      */
-    public function toString($data=null, $viewParams=[])
+    public function toString($data=null, $viewParams=[]) : string
     {
         if ( is_string($data) )
         {
@@ -57,6 +57,7 @@ class Csv extends ViewRenderer
         {
             $this->csvWriter->insertOne((array)$row);
         }
+
         return $this->csvWriter->__toString();
     }
 }

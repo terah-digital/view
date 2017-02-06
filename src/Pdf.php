@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 
 namespace Terah\View;
 
@@ -29,7 +29,7 @@ class Pdf extends ViewRenderer
      * @param array $viewParams
      * @return string
      */
-    public function toString($data=null, $viewParams=[])
+    public function toString($data=null, $viewParams=[]) : string
     {
         if ( empty($data) || ( is_string($data) && preg_match('/^%PDF/', $data) ) )
         {

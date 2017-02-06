@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 
 namespace Terah\View;
 
@@ -9,7 +9,7 @@ class Xml extends ViewRenderer
      * @param array $viewParams
      * @return string
      */
-    public function toString($data=null, $viewParams=[])
+    public function toString($data=null, $viewParams=[]) : string
     {
         $container = array_key_exists('container', $viewParams) ? $viewParams['container'] : 'response';
         $xmlObj = new \SimpleXMLElement("<?xml version=\"1.0\"?><{$container}></{$container}>");
@@ -39,12 +39,12 @@ class Xml extends ViewRenderer
             }
             if ( ! is_numeric($key) )
             {
-                $subnode = $xmlObj->addChild("$key");
-                $this->arrayToXml($value, $subnode);
+                $subNode = $xmlObj->addChild("$key");
+                $this->arrayToXml($value, $subNode);
                 continue;
             }
-            $subnode = $xmlObj->addChild("item{$key}");
-            $this->arrayToXml($value, $subnode);
+            $subNode = $xmlObj->addChild("item{$key}");
+            $this->arrayToXml($value, $subNode);
         }
     }
 }

@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 
 namespace Terah\View;
 
@@ -9,7 +9,7 @@ class Text extends ViewRenderer
      * @param array $viewParams
      * @return string
      */
-    public function toString($data=null, $viewParams=[])
+    public function toString($data=null, $viewParams=[]) : string
     {
         // Just output scalars
         if ( is_scalar($data) )
@@ -24,6 +24,7 @@ class Text extends ViewRenderer
             {
                 return (string)json_encode($data, JSON_PRETTY_PRINT);
             }
+
             return implode("\n", $data) . "\n";
         }
 

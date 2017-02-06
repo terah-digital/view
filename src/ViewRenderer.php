@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 
 namespace Terah\View;
 
@@ -15,7 +15,7 @@ abstract class ViewRenderer implements ViewRendererInterface
      * @param mixed             $data
      * @return ResponseInterface
      */
-    public function render(ResponseInterface $response, $viewParams=[], $data=null)
+    public function render(ResponseInterface $response, $viewParams=[], $data=null) : ResponseInterface
     {
         $data   = ! is_null($data) ? $data : $response->getBody() . '';
         $response->getBody()->write($this->toString($data, $viewParams));
@@ -28,5 +28,5 @@ abstract class ViewRenderer implements ViewRendererInterface
      * @param array $viewParams
      * @return string
      */
-    abstract public function toString($data=null, $viewParams=[]);
+    abstract public function toString($data=null, $viewParams=[]) : string;
 }

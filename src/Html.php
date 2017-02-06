@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 
 namespace Terah\View;
 
@@ -54,7 +54,7 @@ class Html extends ViewRenderer
      * @param string $defaultLayoutPath
      * @param string $defaultExtension
      */
-    public function __construct($templatePath='', $attributes=[], $defaultLayout='index', $defaultLayoutPath='layouts', $defaultExtension='php')
+    public function __construct(string $templatePath='', array $attributes=[], string $defaultLayout='index', string $defaultLayoutPath='layouts', string $defaultExtension='php')
     {
         $this->templatePath         = $templatePath;
         $this->attributes           = $attributes;
@@ -70,7 +70,7 @@ class Html extends ViewRenderer
      * @param array $viewParams
      * @return string
      */
-    public function toString($data=null, $viewParams=[])
+    public function toString($data=null, $viewParams=[]) : string
     {
         $data = is_null($data) ? [] : $data;
 
@@ -83,7 +83,7 @@ class Html extends ViewRenderer
      * @return string
      * @throws \Exception
      */
-    public function renderWithLayout(array $attributes=[], array $viewParams=[])
+    public function renderWithLayout(array $attributes=[], array $viewParams=[]) : string
     {
         $this->variables['body_template']   = $this->renderTemplate($attributes, $viewParams);
         if ( ! empty($viewParams['tmpl_callback']) && is_callable($viewParams['tmpl_callback']) )
@@ -139,7 +139,7 @@ class Html extends ViewRenderer
      * @return string
      * @throws \Exception
      */
-    public function renderTemplate(array $attributes=[], array $viewParams=[])
+    public function renderTemplate(array $attributes=[], array $viewParams=[]) : string
     {
         $bufferLevel    = ob_get_level();
         try
@@ -194,7 +194,7 @@ class Html extends ViewRenderer
      * @param array $attributes
      * @return string
      */
-    protected function renderTemplateFile($fullPath, $attributes=[])
+    protected function renderTemplateFile(string $fullPath, array $attributes=[]) : string
     {
         extract($this->variables);
         extract($attributes);
@@ -214,7 +214,7 @@ class Html extends ViewRenderer
      * @param string $ext
      * @return string
      */
-    public function inc($relPath, array $attributes=[], $ext='')
+    public function inc($relPath, array $attributes=[], $ext='') : string
     {
         $fullPath  = $this->getTemplateFilePath($relPath, '', $ext);
 
@@ -234,9 +234,9 @@ class Html extends ViewRenderer
      * @param string $value
      * @return string
      */
-    public function esc($value)
+    public function esc($value) : string
     {
-        return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE);
+        return htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE);
     }
 
     /**
@@ -246,7 +246,7 @@ class Html extends ViewRenderer
      * @return string
      * @throws \Exception
      */
-    public function getTemplateFilePath($file, $path='', $ext='')
+    public function getTemplateFilePath(string $file, string $path='', string $ext='') : string
     {
         $path           = empty($path)  ? '' : str_replace('//', '/', "{$path}/");
         $ext            = empty($ext)   ? $this->currentExtension : $ext;
