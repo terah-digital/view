@@ -11,13 +11,14 @@ class Xml extends ViewRenderer
      */
     public function toString($data=null, $viewParams=[]) : string
     {
-        $container = array_key_exists('container', $viewParams) ? $viewParams['container'] : 'response';
-        $xmlObj = new \SimpleXMLElement("<?xml version=\"1.0\"?><{$container}></{$container}>");
+        $container  = array_key_exists('container', $viewParams) ? $viewParams['container'] : 'response';
+        $xmlObj     = new \SimpleXMLElement("<?xml version=\"1.0\"?><{$container}></{$container}>");
 
         if ( empty($data) )
         {
             return $xmlObj->asXML();
         }
+        $data       = is_array($data) && array_key_exists('data', $data) ? $data['data'] : $data;
         $this->arrayToXml($data, $xmlObj);
 
         return $xmlObj->asXML();

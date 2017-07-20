@@ -29,7 +29,8 @@ class Xlsx extends ViewRenderer
         {
             return $data;
         }
-        $hasHeader = array_key_exists('hasHeader', $viewParams) && $viewParams['hasHeader'] === false ? false : true;
+        $data       = is_array($data) && array_key_exists('data', $data) ? $data['data'] : $data;
+        $hasHeader  = array_key_exists('hasHeader', $viewParams) && $viewParams['hasHeader'] === false ? false : true;
         if ( $hasHeader )
         {
             $headerRow      = (array)$data[0];

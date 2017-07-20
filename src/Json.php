@@ -20,6 +20,7 @@ class Json extends ViewRenderer
         {
             return '{}';
         }
+        $data       = is_array($data) && array_key_exists('data', $data) ? $data['data'] : $data;
 
         // Encode <, >, ', &, and " for RFC4627-compliant JSON, which may also be embedded into HTML.
         return json_encode($data, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT);

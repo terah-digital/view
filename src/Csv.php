@@ -44,7 +44,8 @@ class Csv extends ViewRenderer
         {
             return '';
         }
-        $hasHeader = array_key_exists('hasHeader', $viewParams) && $viewParams['hasHeader'] === false ? false : true;
+        $hasHeader  = array_key_exists('hasHeader', $viewParams) && $viewParams['hasHeader'] === false ? false : true;
+        $data       = is_array($data) && array_key_exists('data', $data) ? $data['data'] : $data;
         if ( $hasHeader )
         {
             $header     = array_map(function($underScoredWord){
