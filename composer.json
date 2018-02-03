@@ -19,8 +19,7 @@
     "require": {
         "php" : ">=7.0",
         "terah/fluent-assert": "3.*",
-        "terah/colourlog": "2.*",
-        "terah/wkhtml-wrapper": "2.*",
+        "terah/wkhtml-wrapper": "3.*",
         "mk-j/php_xlsxwriter": "^0.22.0",
         "league/csv": "^7.2"
     },
