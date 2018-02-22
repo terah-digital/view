@@ -40,16 +40,6 @@ class Pdf extends ViewRenderer
             // With landscape orientation;
             $this->wkhtml->orientation($viewParams['orientation']);
         }
-        if ( ! empty($viewParams['tempPath']) )
-        {
-            // Set the path to where wkhtml saves the file
-            $this->wkhtml->tempPath($viewParams['tempPath']);
-        }
-        if ( ! empty($viewParams['tempFile']) )
-        {
-            // Set the filename to where wkhtml saves the file
-            $this->wkhtml->tempFile($viewParams['tempFile']);
-        }
         if ( ! empty($viewParams['xvfbBinary']) )
         {
             // Set the path to xvfb-run
