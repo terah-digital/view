@@ -46,6 +46,6 @@ class Xlsx extends ViewRenderer
             $this->xlsxWriter->writeSheetRow('Sheet1', (array)$row);
         }
 
-        return $this->xlsxWriter->writeToString();
+        return (string)$this->xlsxWriter->writeToString();
     }
 }
