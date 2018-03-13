@@ -7,10 +7,10 @@ use Terah\Wkhtml\Wkhtml;
 class Pdf extends ViewRenderer
 {
     /** @var Wkhtml */
-    protected $wkhtml = null;
+    protected $wkhtml           = null;
 
     /** @var ViewRendererInterface */
-    protected $preRenderer = null;
+    protected $preRenderer      = null;
 
     /**
      * Pdf constructor.
@@ -20,8 +20,8 @@ class Pdf extends ViewRenderer
      */
     public function __construct(Wkhtml $wkhtml, ViewRendererInterface $preRenderer=null)
     {
-        $this->wkhtml       = $wkhtml;
-        $this->preRenderer  = $preRenderer;
+        $this->wkhtml           = $wkhtml;
+        $this->preRenderer      = $preRenderer;
     }
 
     /**
@@ -59,7 +59,7 @@ class Pdf extends ViewRenderer
         {
             if ( ( ! isset($viewParams['preRenderer']) || $viewParams['preRenderer'] !== false ) && is_array($data) )
             {
-                $data = $this->preRenderer->toString($data, $viewParams);
+                $data               = $this->preRenderer->toString($data, $viewParams);
             }
         }
 
