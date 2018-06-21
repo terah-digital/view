@@ -33,7 +33,7 @@ class Pdf extends ViewRenderer
     {
         if ( empty($data) || ( is_string($data) && preg_match('/^%PDF/', $data) ) )
         {
-            return $data;
+            return (string)$data;
         }
         if ( ! empty($viewParams['orientation']) )
         {
