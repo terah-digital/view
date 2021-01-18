@@ -6,20 +6,15 @@ use XLSXWriter;
 
 class Xlsx extends ViewRenderer
 {
-    /** @var XLSXWriter */
-    protected $xlsxWriter = null;
+    protected XLSXWriter $xlsxWriter;
 
     public function __construct(XLSXWriter $xlsxWriter)
     {
         $this->xlsxWriter = $xlsxWriter;
     }
 
-    /**
-     * @param null  $data
-     * @param array $viewParams
-     * @return string
-     */
-    public function toString($data=null, $viewParams=[]) : string
+
+    public function toString($data=null, array $viewParams=[]) : string
     {
         if ( empty($data) )
         {

@@ -2,17 +2,14 @@
 
 namespace Terah\View;
 
+use SimpleXMLElement;
+
 class Xml extends ViewRenderer
 {
-    /**
-     * @param null  $data
-     * @param array $viewParams
-     * @return string
-     */
-    public function toString($data=null, $viewParams=[]) : string
+    public function toString($data=null, array $viewParams=[]) : string
     {
         $container  = array_key_exists('container', $viewParams) ? $viewParams['container'] : 'response';
-        $xmlObj     = new \SimpleXMLElement("<?xml version=\"1.0\"?><{$container}></{$container}>");
+        $xmlObj     = new SimpleXMLElement("<?xml version=\"1.0\"?><{$container}></{$container}>");
 
         if ( empty($data) )
         {
@@ -24,11 +21,8 @@ class Xml extends ViewRenderer
         return $xmlObj->asXML();
     }
 
-    /**
-     * @param array $data
-     * @param \SimpleXMLElement $xmlObj
-     */
-    protected function arrayToXml($data, &$xmlObj)
+
+    protected function arrayToXml(array $data, SimpleXMLElement $xmlObj) : void
     {
         foreach ( $data as $key => $value )
         {

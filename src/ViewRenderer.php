@@ -9,13 +9,7 @@ use Psr\Http\Message\ResponseInterface;
  */
 abstract class ViewRenderer implements ViewRendererInterface
 {
-    /**
-     * @param ResponseInterface $response
-     * @param array             $viewParams
-     * @param mixed             $data
-     * @return ResponseInterface
-     */
-    public function render(ResponseInterface $response, $viewParams=[], $data=null) : ResponseInterface
+    public function render(ResponseInterface $response, array $viewParams=[], $data=null) : ResponseInterface
     {
         $data   = ! is_null($data) ? $data : $response->getBody() . '';
         $response->getBody()->write($this->toString($data, $viewParams));
@@ -23,10 +17,6 @@ abstract class ViewRenderer implements ViewRendererInterface
         return $response;
     }
 
-    /**
-     * @param null  $data
-     * @param array $viewParams
-     * @return string
-     */
-    abstract public function toString($data=null, $viewParams=[]) : string;
+
+    abstract public function toString($data=null, array $viewParams=[]) : string;
 }

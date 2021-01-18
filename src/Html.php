@@ -2,6 +2,9 @@
 
 namespace Terah\View;
 
+use Exception;
+use InvalidArgumentException;
+
 /**
  * Class Html
  *
@@ -9,51 +12,22 @@ namespace Terah\View;
  */
 class Html extends ViewRenderer
 {
-    /**
-     * @var string
-     */
-    protected $templatePath;
+    protected string $templatePath;
 
-    /**
-     * @var array
-     */
-    protected $attributes;
+    protected array $attributes;
 
-    /**
-     * @var string
-     */
-    protected $defaultLayout;
+    protected string $defaultLayout;
 
-    /**
-     * @var string
-     */
-    protected $defaultLayoutPath;
+    protected string $defaultLayoutPath;
 
-    /**
-     * @var string
-     */
-    protected $defaultExtension;
+    protected string $defaultExtension;
 
-    /** @var string */
-    protected $currentExtension;
+    protected string $currentExtension;
 
-    /** @var string */
-    protected $layoutExtension;
+    protected string $layoutExtension;
 
-    /**
-     * @var array
-     */
-    protected $variables;
+    protected array $variables;
 
-    /**
-     * Html constructor.
-     *
-     * @param string $templatePath
-     * @param array  $attributes
-     * @param string $defaultLayout
-     * @param string $defaultLayoutPath
-     * @param string $defaultExtension
-     */
     public function __construct(string $templatePath='', array $attributes=[], string $defaultLayout='index', string $defaultLayoutPath='layouts', string $defaultExtension='php')
     {
         $this->templatePath         = $templatePath;
@@ -65,24 +39,15 @@ class Html extends ViewRenderer
         $this->layoutExtension      = $defaultExtension;
     }
 
-    /**
-     * @param null  $data
-     * @param array $viewParams
-     * @return string
-     */
-    public function toString($data=null, $viewParams=[]) : string
+
+    public function toString(?array $data=null, $viewParams=[]) : string
     {
-        $data = is_null($data) ? [] : $data;
+        $data                   = is_null($data) ? [] : $data;
 
         return $this->renderWithLayout($data, $viewParams);
     }
 
-    /**
-     * @param array $attributes
-     * @param array $viewParams
-     * @return string
-     * @throws \Exception
-     */
+
     public function renderWithLayout(array $attributes=[], array $viewParams=[]) : string
     {
         $this->variables['body_template']   = $this->renderTemplate($attributes, $viewParams);
@@ -111,11 +76,11 @@ class Html extends ViewRenderer
             $fullPath   = $this->getTemplateFilePath($layout, 'layouts', $this->layoutExtension);
             if ( empty($fullPath) )
             {
-                throw new \InvalidArgumentException("Empty template file path specified");
+                throw new InvalidArgumentException("Empty template file path specified");
             }
             if ( ! file_exists($fullPath) )
             {
-                throw new \InvalidArgumentException("Invalid template file path specified: " . $fullPath);
+                throw new InvalidArgumentException("Invalid template file path specified: " . $fullPath);
             }
             $output                     = $this->renderTemplateFile($fullPath);
             $this->currentExtension     = $this->defaultExtension;
@@ -123,7 +88,7 @@ class Html extends ViewRenderer
 
             return $output;
         }
-        catch( \Exception $e )
+        catch ( Exception $e )
         {
             while ( $bufferLevel && ob_get_level() >= $bufferLevel )
             {
@@ -133,12 +98,7 @@ class Html extends ViewRenderer
         }
     }
 
-    /**
-     * @param array $attributes
-     * @param array $viewParams
-     * @return string
-     * @throws \Exception
-     */
+
     public function renderTemplate(array $attributes=[], array $viewParams=[]) : string
     {
         $bufferLevel    = ob_get_level();
@@ -163,23 +123,23 @@ class Html extends ViewRenderer
             }
             if ( empty($template) )
             {
-                throw new \InvalidArgumentException("Empty template file specified");
+                throw new InvalidArgumentException("Empty template file specified");
             }
             $this->variables    = is_array($attributes) ? $attributes : (array)$attributes;
             $this->variables    = array_merge($this->attributes, $this->variables);
-            $fullPath       = $this->getTemplateFilePath($template, '');
+            $fullPath       = $this->getTemplateFilePath($template);
             if ( empty($fullPath) )
             {
-                throw new \InvalidArgumentException("Empty template file path specified");
+                throw new InvalidArgumentException("Empty template file path specified");
             }
             if ( ! file_exists($fullPath) )
             {
-                throw new \InvalidArgumentException("Invalid template file path specified: " . $fullPath);
+                throw new InvalidArgumentException("Invalid template file path specified: " . $fullPath);
             }
 
             return $this->renderTemplateFile($fullPath);
         }
-        catch( \Exception $e )
+        catch( Exception $e )
         {
             while ( $bufferLevel && ob_get_level() >= $bufferLevel )
             {
@@ -189,11 +149,7 @@ class Html extends ViewRenderer
         }
     }
 
-    /**
-     * @param string $fullPath
-     * @param array $attributes
-     * @return string
-     */
+
     protected function renderTemplateFile(string $fullPath, array $attributes=[]) : string
     {
         extract($this->variables);
@@ -208,44 +164,29 @@ class Html extends ViewRenderer
     }
 
 
-    /**
-     * @param string $relPath
-     * @param array $attributes
-     * @param string $ext
-     * @return string
-     */
-    public function inc($relPath, array $attributes=[], $ext='') : string
+    public function inc(string $relPath, array $attributes=[], string $ext='') : string
     {
         $fullPath  = $this->getTemplateFilePath($relPath, '', $ext);
 
         if ( empty($fullPath) )
         {
-            throw new \InvalidArgumentException("Empty template file path specified");
+            throw new InvalidArgumentException("Empty template file path specified");
         }
         if ( ! file_exists($fullPath) )
         {
-            throw new \InvalidArgumentException("Invalid template file path specified: " . $fullPath);
+            throw new InvalidArgumentException("Invalid template file path specified: " . $fullPath);
         }
 
         return $this->renderTemplateFile($fullPath, $attributes);
     }
 
-    /**
-     * @param string $value
-     * @return string
-     */
+
     public function esc($value) : string
     {
         return htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE);
     }
 
-    /**
-     * @param string $file
-     * @param string $path
-     * @param string $ext
-     * @return string
-     * @throws \Exception
-     */
+
     public function getTemplateFilePath(string $file, string $path='', string $ext='') : string
     {
         $path           = empty($path)  ? '' : str_replace('//', '/', "{$path}/");

@@ -4,37 +4,22 @@ namespace Terah\View;
 
 use League\Csv\Writer;
 
-/**
- * Class Csv
- *
- * @package Terah\Csv
- */
+
 class Csv extends ViewRenderer
 {
-    /** @var Writer */
-    protected $csvWriter = null;
 
-    /** @var bool  */
-    protected $hasHeader = true;
+    protected Writer $csvWriter;
 
-    /**
-     * Csv constructor.
-     *
-     * @param Writer $csvWriter
-     * @param bool   $hasHeader
-     */
+    protected bool $hasHeader   = true;
+
     public function __construct(Writer $csvWriter, bool $hasHeader=true)
     {
         $this->csvWriter = $csvWriter;
         $this->hasHeader = $hasHeader;
     }
 
-    /**
-     * @param null  $data
-     * @param array $viewParams
-     * @return string
-     */
-    public function toString($data=null, $viewParams=[]) : string
+
+    public function toString($data=null, array $viewParams=[]) : string
     {
         if ( is_string($data) )
         {

@@ -6,30 +6,18 @@ use Terah\Wkhtml\Wkhtml;
 
 class Pdf extends ViewRenderer
 {
-    /** @var Wkhtml */
-    protected $wkhtml           = null;
+    protected Wkhtml $wkhtml;
 
-    /** @var ViewRendererInterface */
-    protected $preRenderer      = null;
+    protected ?ViewRendererInterface $preRenderer      = null;
 
-    /**
-     * Pdf constructor.
-     *
-     * @param Wkhtml                     $wkhtml
-     * @param ViewRendererInterface|null $preRenderer
-     */
-    public function __construct(Wkhtml $wkhtml, ViewRendererInterface $preRenderer=null)
+    public function __construct(Wkhtml $wkhtml, ?ViewRendererInterface $preRenderer=null)
     {
         $this->wkhtml           = $wkhtml;
         $this->preRenderer      = $preRenderer;
     }
 
-    /**
-     * @param null  $data
-     * @param array $viewParams
-     * @return string
-     */
-    public function toString($data=null, $viewParams=[]) : string
+
+    public function toString($data=null, array $viewParams=[]) : string
     {
         if ( empty($data) || ( is_string($data) && preg_match('/^%PDF/', $data) ) )
         {

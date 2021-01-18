@@ -17,9 +17,9 @@
         }
     ],
     "require": {
-        "php" : ">=7.0",
-        "terah/fluent-assert": "4.*",
-        "terah/wkhtml-wrapper": "4.*",
+        "php" : ">=7.4",
+        "terah/fluent-assert": "6.*",
+        "terah/wkhtml-wrapper": "6.*",
         "mk-j/php_xlsxwriter": "^0.22.0",
         "league/csv": "^7.2"
     },
