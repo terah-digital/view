@@ -40,7 +40,7 @@ class Html extends ViewRenderer
     }
 
 
-    public function toString(?array $data=null, $viewParams=[]) : string
+    public function toString(?array $data=null, array $viewParams=[]) : string
     {
         $data                   = is_null($data) ? [] : $data;
 

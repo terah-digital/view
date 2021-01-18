@@ -6,7 +6,7 @@ use SimpleXMLElement;
 
 class Xml extends ViewRenderer
 {
-    public function toString($data=null, array $viewParams=[]) : string
+    public function toString(?array $data=null, array $viewParams=[]) : string
     {
         $container  = array_key_exists('container', $viewParams) ? $viewParams['container'] : 'response';
         $xmlObj     = new SimpleXMLElement("<?xml version=\"1.0\"?><{$container}></{$container}>");

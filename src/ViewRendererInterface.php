@@ -9,5 +9,5 @@ interface ViewRendererInterface
 
     public function render(ResponseInterface $response, array $viewParams=[], $data = null) : ResponseInterface;
 
-    public function toString($data=null, array $viewParams=[]) : string;
+    public function toString(?array $data=null, array $viewParams=[]) : string;
 }

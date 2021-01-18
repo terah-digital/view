@@ -9,7 +9,7 @@ class Image extends ViewRenderer
      * @param array $viewParams
      * @return string
      */
-    public function toString($data=null, $viewParams=[]) : string
+    public function toString(?array $data=null, array $viewParams=[]) : string
     {
         return (string)$data;
     }

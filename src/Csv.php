@@ -19,7 +19,7 @@ class Csv extends ViewRenderer
     }
 
 
-    public function toString($data=null, array $viewParams=[]) : string
+    public function toString(?array $data=null, array $viewParams=[]) : string
     {
         if ( is_string($data) )
         {
