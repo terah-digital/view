@@ -18,5 +18,5 @@ abstract class ViewRenderer implements ViewRendererInterface
     }
 
 
-    abstract public function toString(?array $data=null, array $viewParams=[]) : string;
+    abstract public function toString($data=null, array $viewParams=[]) : string;
 }

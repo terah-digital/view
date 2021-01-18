@@ -9,7 +9,7 @@ class Zip extends ViewRenderer
      * @param array $viewParams
      * @return string
      */
-    public function toString(?array $data=null, array $viewParams=[]) : string
+    public function toString($data=null, array $viewParams=[]) : string
     {
         // todo: To be completed
         return '';
